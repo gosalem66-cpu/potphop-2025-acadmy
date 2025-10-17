@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧠 اختبار Photoshop — Photoshop Academy 2025</title>
+  <style>
+    body {
+      font-family: "Cairo", sans-serif;
+      background-color: #111;
+      color: #f1f1f1;
+      margin: 0;
+      text-align: center;
+    }
+
+    header {
+      background: #1a1a1a;
+      padding: 15px 30px;
+      border-bottom: 3px solid #31A8FF;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      color: #31A8FF;
+      font-size: 22px;
+    }
+
+    nav a {
+      color: #f1f1f1;
+      text-decoration: none;
+      margin: 0 10px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #31A8FF;
+    }
+
+    .quiz-container {
+      background: #1a1a1a;
+      margin: 40px auto;
+      width: 90%;
+      max-width: 700px;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px #000;
+    }
+
+    h2 {
+      color: #31A8FF;
+    }
+
+    .question {
+      font-size: 18px;
+      margin-bottom: 15px;
+      text-align: right;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    label {
+      background: #2a2a2a;
+      padding: 10px 15px;
+      border-radius: 8px;
+      margin: 6px 0;
+      width: 100%;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    label:hover {
+      background: #31A8FF;
+      color: #fff;
+    }
+
+    button {
+      background: #31A8FF;
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #007ACC;
+    }
+
+    #result {
+      margin-top: 25px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 10px;
+      background: #000;
+      color: #999;
+      border-top: 1px solid #333;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🧠 اختبار Photoshop</h1>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="courses.html">الدورات</a>
+      <a href="tools.html">الأدوات</a>
+      <a href="info.html">المعلومات</a>
+      <a href="chat.html">الشات</a>
+      <a href="download.html">التحميل</a>
+       <a href="colors.html">اكواد الألوان</a>
+    </nav>
+  </header>
+
+  <div class="quiz-container" id="quiz">
+    <h2>اختبر معلوماتك في Photoshop</h2>
+
+    <div id="question-container"></div>
+
+    <button id="next-btn" onclick="nextQuestion()">السؤال التالي</button>
+    <div id="result"></div>
+  </div>
+
+  <footer>
+    ⓒ 2025 جميع الحقوق محفوظة — أكاديمية Photoshop
+  </footer>
+
+  <script>
+    const questions = [
+      {
+        question: "ما هي وظيفة أداة Move Tool؟",
+        options: ["تحريك العناصر داخل الصورة", "قص جزء من الصورة", "إضافة نص", "تغيير اللون"],
+        correct: 0
+      },
+      {
+        question: "ما هي صيغة الصور التي تدعم الشفافية؟",
+        options: ["JPG", "GIF", "PNG", "BMP"],
+        correct: 2
+      },
+      {
+        question: "ما فائدة الطبقات (Layers) في Photoshop؟",
+        options: ["تحسين جودة الصورة", "تسهيل تعديل العناصر دون التأثير على الأخرى", "تغيير الألوان", "دمج الصور فقط"],
+        correct: 1
+      },
+      {
+        question: "ما هي اختصار أداة الفرشاة (Brush Tool)؟",
+        options: ["B", "P", "V", "C"],
+        correct: 0
+      },
+      {
+        question: "أداة Crop تستخدم لـ:",
+        options: ["تدوير الصورة", "قص جزء منها", "تكبير حجمها", "إضافة تأثيرات"],
+        correct: 1
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    const container = document.getElementById('question-container');
+    const result = document.getElementById('result');
+    const nextBtn = document.getElementById('next-btn');
+
+    function loadQuestion() {
+      const q = questions[current];
+      container.innerHTML = `
+        <div class="question">${q.question}</div>
+        <div class="options">
+          ${q.options.map((opt, i) => `
+            <label>
+              <input type="radio" name="answer" value="${i}"> ${opt}
+            </label>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function nextQuestion() {
+      const selected = document.querySelector('input[name="answer"]:checked');
+      if (!selected) return alert("يرجى اختيار إجابة.");
+
+      const answer = parseInt(selected.value);
+      if (answer === questions[current].correct) score++;
+
+      current++;
+
+      if (current < questions.length) {
+        loadQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      container.innerHTML = "";
+      nextBtn.style.display = "none";
+      result.innerHTML = `🎯 النتيجة: ${score} من ${questions.length}`;
+      if (score === questions.length) {
+        result.style.color = "#31A8FF";
+        result.innerHTML += "<br>🏆 ممتاز! أنت خبير في Photoshop!";
+      } else if (score >= 3) {
+        result.style.color = "#FFD700";
+        result.innerHTML += "<br>✨ أداء رائع، تابع التعلم!";
+      } else {
+        result.style.color = "#FF5555";
+        result.innerHTML += "<br>📘 تحتاج مراجعة الدروس مرة أخرى.";
+      }
+    }
+
+    loadQuestion();
+  </script>
+
+</body>
+</html>

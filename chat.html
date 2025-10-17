@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💬 الشات الذكي — Photoshop Academy 2025</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Cairo", sans-serif;
+      background-color: #1a1a1a;
+      color: #f1f1f1;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    header {
+      background: #2a2a2a;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #31A8FF;
+    }
+
+    header h1 {
+      color: #31A8FF;
+      font-size: 22px;
+      margin: 0;
+    }
+
+    nav a {
+      color: #f1f1f1;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #31A8FF;
+    }
+
+    .chat-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background-color: #111;
+      border-radius: 12px;
+      margin: 20px auto;
+      width: 90%;
+      max-width: 900px;
+      padding: 20px;
+      box-shadow: 0 0 15px #000;
+      overflow-y: auto;
+    }
+
+    .message {
+      margin: 10px 0;
+      padding: 10px 15px;
+      border-radius: 8px;
+      max-width: 75%;
+      line-height: 1.6;
+    }
+
+    .user {
+      background-color: #31A8FF;
+      color: #fff;
+      align-self: flex-start;
+    }
+
+    .bot {
+      background-color: #2a2a2a;
+      color: #f1f1f1;
+      align-self: flex-end;
+    }
+
+    .input-area {
+      display: flex;
+      margin: 0 auto 20px;
+      width: 90%;
+      max-width: 900px;
+    }
+
+    input {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px 0 0 8px;
+      outline: none;
+      font-size: 16px;
+      background-color: #2a2a2a;
+      color: #f1f1f1;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      background-color: #31A8FF;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 0 8px 8px 0;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #007ACC;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      background: #111;
+      color: #888;
+      border-top: 1px solid #333;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>💬 الشات الذكي</h1>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="courses.html">الدورات</a>
+      <a href="tools.html">الأدوات</a>
+      <a href="info.html">المعلومات</a>
+      <a href="quiz.html">الاختبارات</a>
+      <a href="download.html">التحميل</a>
+       <a href="colors.html">اكواد الألوان</a>
+    </nav>
+  </header>
+
+  <div class="chat-container" id="chat">
+    <div class="message bot">👋 مرحبًا! أنا المساعد الذكي من أكاديمية Photoshop.  
+    اسألني أي شيء عن الفوتوشوب مثل:  
+    <br> - ما هي أداة القص؟  
+    <br> - كيف أغير خلفية الصورة؟  
+    <br> - ما هو الفرق بين PNG و JPG؟</div>
+  </div>
+
+  <div class="input-area">
+    <input type="text" id="userInput" placeholder="اكتب سؤالك هنا...">
+    <button onclick="sendMessage()">إرسال</button>
+  </div>
+
+  <footer>
+    ⓒ 2025 جميع الحقوق محفوظة — أكاديمية Photoshop
+  </footer>
+
+  <script>
+    const chatContainer = document.getElementById('chat');
+    const userInput = document.getElementById('userInput');
+
+    function sendMessage() {
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      addMessage(text, 'user');
+      userInput.value = '';
+
+      setTimeout(() => {
+        addMessage(getBotReply(text), 'bot');
+      }, 500);
+    }
+
+    function addMessage(text, sender) {
+      const message = document.createElement('div');
+      message.classList.add('message', sender);
+      message.textContent = text;
+      chatContainer.appendChild(message);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+function getBotReply(question) {
+  const q = question.toLowerCase();
+
+  // أدوات التحديد
+  if (q.includes('قص') || q.includes('cut')) return '✂️ أداة القص تُستخدم لقص أجزاء من الصورة أو الخلفية بسهولة.';
+  if (q.includes('تحديد') || q.includes('selection')) return '🖱️ استخدم أدوات التحديد لتحديد أي جزء من الصورة للعمل عليه.';
+  if (q.includes('lasso')) return '🖊️ أداة Lasso للتحديد الحر، مفيدة للأشكال الغير منتظمة.';
+  if (q.includes('magic wand') || q.includes('عصا سحرية')) return '✨ أداة Magic Wand لتحديد المناطق المتشابهة باللون بسرعة.';
+  if (q.includes('quick selection')) return '⚡ Quick Selection لتحديد العناصر بسرعة وبشكل ذكي.';
+  if (q.includes('move') || q.includes('تحريك')) return '🔀 أداة Move لتحريك الطبقات والعناصر داخل المشروع.';
+
+  // أدوات القص والتجزئة
+  if (q.includes('crop') || q.includes('قص الصورة')) return '✂️ Crop Tool لقص الصورة وتغيير أبعادها.';
+  if (q.includes('slice') || q.includes('شرائح')) return '📐 Slice Tool لتقسيم الصورة لأجزاء للعمل عليها بشكل منفصل.';
+
+  // أدوات القياس والعينات
+  if (q.includes('eyedropper') || q.includes('قطارة')) return '🎨 Eyedropper Tool لاختيار اللون مباشرة من الصورة.';
+  if (q.includes('ruler') || q.includes('مسطرة')) return '📏 Ruler Tool لقياس المسافات والزوايا بدقة.';
+  if (q.includes('color sampler')) return '🖌️ Color Sampler Tool لمعرفة قيمة اللون في نقاط محددة.';
+
+  // أدوات التصحيح
+  if (q.includes('healing') || q.includes('تصحيح')) return '🩹 Healing Brush Tool لإصلاح العيوب على الصورة.';
+  if (q.includes('clone') || q.includes('استنساخ')) return '🖋️ Clone Stamp Tool لنسخ جزء من الصورة على جزء آخر.';
+  if (q.includes('red eye') || q.includes('العين الحمراء')) return '👁️ Red Eye Tool لإزالة العين الحمراء.';
+
+  // أدوات الرسم والتلوين
+  if (q.includes('brush') || q.includes('فرشاة')) return '🖌️ Brush Tool للرسم والتلوين بحرية.';
+  if (q.includes('pencil') || q.includes('قلم رصاص')) return '✏️ Pencil Tool للرسم بخطوط حادة.';
+  if (q.includes('eraser') || q.includes('ممحاة')) return '🧽 Eraser Tool لمسح أجزاء من الصورة.';
+  if (q.includes('gradient') || q.includes('تدرج لوني')) return '🌈 Gradient Tool لإنشاء تدرجات لونية جميلة.';
+  if (q.includes('paint bucket') || q.includes('دلو اللون')) return '🪣 Paint Bucket Tool لملء مساحة بلون محدد.';
+
+  // أدوات التعديل
+  if (q.includes('blur') || q.includes('تمويه')) return '💨 Blur Tool لتمويه أجزاء من الصورة.';
+  if (q.includes('sharpen') || q.includes('وضوح')) return '🔍 Sharpen Tool لزيادة وضوح التفاصيل.';
+  if (q.includes('dodge') || q.includes('تفتيح')) return '☀️ Dodge Tool لتفتيح مناطق محددة.';
+  if (q.includes('burn') || q.includes('تغميق')) return '🌑 Burn Tool لتغميق مناطق معينة.';
+  if (q.includes('sponge') || q.includes('تشبع')) return '💧 Sponge Tool لتعديل تشبع اللون.';
+
+  // أدوات المسارات
+  if (q.includes('pen') || q.includes('قلم')) return '🖊️ Pen Tool لرسم مسارات ومنحنيات دقيقة.';
+  if (q.includes('path') || q.includes('مسار')) return '📌 Path Selection Tool لتحديد المسارات وتعديلها.';
+
+  // أدوات النصوص
+  if (q.includes('text') || q.includes('نص')) return '🅰️ Type Tool لإضافة النصوص وتعديلها بسهولة.';
+  if (q.includes('mask text') || q.includes('نص قناع')) return '📝 Horizontal/Vertical Type Mask لإنشاء نصوص على شكل قناع.';
+
+  // أدوات الأشكال
+  if (q.includes('rectangle') || q.includes('مستطيل')) return '⬛ Rectangle Tool لرسم مستطيلات.';
+  if (q.includes('ellipse') || q.includes('دائرة')) return '⚪ Ellipse Tool لرسم دوائر.';
+  if (q.includes('polygon') || q.includes('مضلع')) return '🔺 Polygon Tool لرسم أشكال متعددة الأضلاع.';
+  if (q.includes('line') || q.includes('خط')) return '📏 Line Tool لرسم خطوط مستقيمة.';
+
+  // أدوات التنقل
+  if (q.includes('hand') || q.includes('يد')) return '✋ Hand Tool لتحريك اللوحة بسهولة.';
+  if (q.includes('zoom') || q.includes('تكبير')) return '🔍 Zoom Tool لتكبير أو تصغير الصورة.';
+  if (q.includes('rotate') || q.includes('تدوير')) return '🔄 Rotate View Tool لتدوير العرض دون التأثير على الصورة.';
+
+  // الخلفية والطبقات
+  if (q.includes('layer') || q.includes('طبقة')) return '📚 Layers لإدارة جميع عناصر المشروع وتنظيمها.';
+  if (q.includes('merge') || q.includes('دمج')) return '🔮 لدمج الصور استخدم وضعيات المزج (Blend Modes) في الطبقات.';
+  if (q.includes('background') || q.includes('خلفية')) return '🖼️ لتغيير الخلفية استخدم التحديد ثم أضف صورة جديدة في طبقة أخرى.';
+
+  // صيغة الملفات
+  if (q.includes('png')) return '📁 صيغة PNG تدعم الشفافية.';
+  if (q.includes('jpg') || q.includes('jpeg')) return '🖼️ صيغة JPG مناسبة للصور بدون شفافية.';
+
+  return '🤔 لم أفهم سؤالك تمامًا، حاول كتابته بطريقة أوضح، أو راجع قسم الأدوات والدروس في الأكاديمية.';
+}
+</script>
+</body>
+</html>

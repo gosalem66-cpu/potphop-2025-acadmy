@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل فوتوشوب الكامل</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Cairo', sans-serif; background-color: #f9f9f9; color: #333; line-height: 1.8; }
+header { background-color: #0078ff; color: #fff; padding: 15px 30px; position: sticky; top: 0; z-index: 1000; display: flex; align-items: center; gap: 15px; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
+header h1 { font-size: 24px; margin: 0; }
+nav { margin-left: auto; }
+nav a { text-decoration: none; color: #fff; margin: 0 12px; font-weight: 600; padding: 6px 10px; border-radius: 6px; transition: background 0.3s; }
+nav a:hover { background-color: rgba(255,255,255,0.2); }
+section { padding: 40px 20px; max-width: 900px; margin: auto; background-color: #fff; margin-bottom: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+h2 { color: #0078ff; border-bottom: 2px solid #0078ff; padding-bottom: 10px; margin-bottom: 25px; }
+ul, ol { padding-right: 20px; margin-bottom: 20px; }
+.window-section { background-color: #eaf2ff; padding: 25px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+.btn-download { background-color: #0078ff; color: #fff; border: none; padding: 12px 30px; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: 600; transition: background 0.3s, transform 0.2s; }
+.btn-download:hover { background-color: #005ec4; transform: scale(1.05); }
+footer { text-align: center; padding: 25px; background-color: #0078ff; color: #fff; margin-top: 50px; font-size: 0.95em; border-top-left-radius: 12px; border-top-right-radius: 12px; }
+@media(max-width: 768px) { header { flex-direction: column; gap: 12px; text-align: center; } nav { margin-left: 0; } header h1 { font-size: 22px; } section { padding: 30px 15px; } }
+</style>
+</head>
+<body>
+<header>
+<h1>📘 دليل فوتوشوب الكامل</h1>
+  <nav>
+      <a href="courses.html">الدورات</a>
+      <a href="tools.html">الأدوات</a>
+      <a href="info.html">المعلومات</a>
+      <a href="chat.html">الشات</a>
+      <a href="quiz.html">الاختبارات</a>
+      <a href="download.html">التحميل</a>
+      <a href="colors.html">اكواد الألوان</a>
+    </nav>
+</header>
+
+<section id="selection" class="window-section">
+<h2>🪟 أدوات التحديد (Selection Tools)</h2>
+<ul>
+<li>Move Tool (V) – تحريك الطبقات والعناصر.</li>
+<li>Rectangular Marquee Tool (M) – تحديد مستطيلات.</li>
+<li>Elliptical Marquee Tool (M) – تحديد دوائر.</li>
+<li>Single Row/Column Marquee Tool – تحديد صف أو عمود واحد.</li>
+<li>Lasso Tool (L) – التحديد الحر.</li>
+<li>Polygonal Lasso Tool (L) – التحديد بخطوط مستقيمة.</li>
+<li>Magnetic Lasso Tool (L) – التحديد التلقائي على حواف.</li>
+<li>Quick Selection Tool (W) – التحديد السريع للعناصر.</li>
+<li>Magic Wand Tool (W) – التحديد حسب اللون المتشابه.</li>
+<li>Select Subject / Object Selection Tool – تحديد العنصر تلقائيًا.</li>
+<li>Select and Mask – تحسين التحديد بدقة.</li>
+</ul>
+</section>
+
+<section id="crop" class="window-section">
+<h2>✂️ أدوات القص والتجزئة (Crop & Slice Tools)</h2>
+<ul>
+<li>Crop Tool (C) – قص الصور.</li>
+<li>Perspective Crop Tool – قص مع تصحيح المنظور.</li>
+<li>Slice Tool – تقسيم الصورة لمناطق.</li>
+<li>Slice Select Tool – اختيار الشرائح للتعديل.</li>
+</ul>
+</section>
+
+<section id="measurement" class="window-section">
+<h2>📏 أدوات القياس والعينات (Measurement Tools)</h2>
+<ul>
+<li>Eyedropper Tool (I) – اختيار لون من الصورة.</li>
+<li>Color Sampler Tool – معرفة قيم الألوان.</li>
+<li>Ruler Tool – قياس المسافات والزوايا.</li>
+<li>Note Tool – إضافة ملاحظات.</li>
+<li>Count Tool – عد العناصر.</li>
+</ul>
+</section>
+
+<section id="retouching" class="window-section">
+<h2>🛠️ أدوات التصحيح (Retouching Tools)</h2>
+<ul>
+<li>Spot Healing Brush Tool (J) – إزالة العيوب تلقائيًا.</li>
+<li>Healing Brush Tool (J) – إصلاح يدوي للعيوب.</li>
+<li>Patch Tool (J) – إصلاح جزء باستخدام جزء آخر.</li>
+<li>Content-Aware Move Tool (J) – نقل عنصر مع ملء الفراغ تلقائيًا.</li>
+<li>Red Eye Tool (J) – إزالة العين الحمراء.</li>
+<li>Clone Stamp Tool (S) – نسخ أجزاء من الصورة.</li>
+<li>Pattern Stamp Tool (S) – طباعة نمط على الصورة.</li>
+<li>History Brush Tool (Y) – إعادة جزء لحالته السابقة.</li>
+<li>Art History Brush Tool (Y) – إعادة جزء بأسلوب فني.</li>
+</ul>
+</section>
+
+<section id="painting" class="window-section">
+<h2>🎨 أدوات الرسم والتلوين (Painting Tools)</h2>
+<ul>
+<li>Brush Tool (B) – الرسم والتلوين.</li>
+<li>Pencil Tool (B) – رسم بخطوط حادة.</li>
+<li>Color Replacement Tool (B) – استبدال اللون.</li>
+<li>Mixer Brush Tool (B) – مزج الألوان كالطلاء الطبيعي.</li>
+<li>Eraser Tool (E) – مسح أجزاء من الصورة.</li>
+<li>Background Eraser Tool (E) – إزالة الخلفية.</li>
+<li>Magic Eraser Tool (E) – مسح اللون المتشابه بضغطة واحدة.</li>
+<li>Gradient Tool (G) – إنشاء تدرجات لونية.</li>
+<li>Paint Bucket Tool (G) – ملء اللون.</li>
+</ul>
+</section>
+
+<section id="adjustment" class="window-section">
+<h2>⚙️ أدوات التعديل (Adjustment Tools)</h2>
+<ul>
+<li>Blur Tool – تمويه أجزاء الصورة.</li>
+<li>Sharpen Tool – زيادة وضوح الصورة.</li>
+<li>Smudge Tool – سحب الألوان.</li>
+<li>Dodge Tool (O) – تفتيح مناطق معينة.</li>
+<li>Burn Tool (O) – تغميق مناطق معينة.</li>
+<li>Sponge Tool (O) – تعديل تشبع اللون.</li>
+</ul>
+</section>
+
+<section id="pen" class="window-section">
+<h2>🖊️ أدوات المسارات (Pen Tools)</h2>
+<ul>
+<li>Pen Tool (P) – رسم المسارات والمنحنيات.</li>
+<li>Freeform Pen Tool (P) – رسم مسار حر.</li>
+<li>Curvature Pen Tool (P) – رسم منحنيات بدقة.</li>
+<li>Path Selection Tool (A) – تحديد المسارات.</li>
+<li>Direct Selection Tool (A) – تعديل نقاط المسار.</li>
+</ul>
+</section>
+
+<section id="type" class="window-section">
+<h2>🔤 أدوات النصوص (Type Tools)</h2>
+<ul>
+<li>Type Tool (T) – كتابة النصوص.</li>
+<li>Vertical Type Tool – كتابة عمودية.</li>
+<li>Horizontal/Vertical Type Mask Tool – إنشاء نص على شكل قناع.</li>
+</ul>
+</section>
+
+<section id="shape" class="window-section">
+<h2>⬛ أدوات الأشكال (Shape Tools)</h2>
+<ul>
+<li>Rectangle Tool (U) – رسم مستطيل.</li>
+<li>Ellipse Tool (U) – رسم دائرة.</li>
+<li>Polygon Tool (U) – رسم مضلع.</li>
+<li>Line Tool (U) – رسم خطوط.</li>
+<li>Custom Shape Tool (U) – رسم أشكال مخصصة.</li>
+</ul>
+</section>
+
+<section id="navigation" class="window-section">
+<h2>🖱️ أدوات التنقل والعرض (Navigation Tools)</h2>
+<ul>
+<li>Hand Tool (H) – تحريك الصورة داخل اللوحة.</li>
+<li>Rotate View Tool – تدوير العرض.</li>
+<li>Zoom Tool (Z) – تكبير وتصغير الصورة.</li>
+</ul>
+</section>
+
+<footer>
+<p>© 2025 دليل فوتوشوب الكامل - تصميم بواسطة ChatGPT</p>
+</footer>
+</body>
+</html>
